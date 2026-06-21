@@ -1,0 +1,14 @@
+# .github/workflows/keep-alive.yml
+name: Keep Alive
+on:
+  schedule:
+    - cron: '0 */8 * * *'   # প্রতি ৮ ঘণ্টায় একবার
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping n8n-v2 space
+        run: curl -sf https://kamrujjamanrahat-n8n-v2.hf.space/
+      - name: Ping Hermes Agent space
+        run: curl -sf https://kamrujjamanrahat-hermes-agent.hf.space/health
